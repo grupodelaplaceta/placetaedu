@@ -23,7 +23,8 @@ const courseSchema = new mongoose.Schema({
   requirements: [{ type: String }],
   fullDesc: { type: String },
   syllabusUrl: { type: String },
-  badgeUrl: { type: String }
+  badgeUrl: { type: String },
+  rspId: { type: String, index: true } // id del curso en el RSP (fuente de verdad)
 });
 
 export const CourseModel = mongoose.models.Course || mongoose.model('Course', courseSchema);

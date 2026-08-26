@@ -60,6 +60,54 @@ router.get("/:id", async (req, res) => {
   }
 });
 
+// Sincroniza el catálogo desde el RSP (fuente de verdad de los cursos).
+router.post("/sync-from-rsp", async (req, res) => {
+  try {
+    const RSP_URL = process.env.EDU_RSP_URL || 'https://rsp.laplaceta.org';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    const r = await fetch(`${RSP_URL}/publico/edu/cursos`, { signal: controller.signal });
+    clearTimeout(timeout);
+    if (!r.ok) return res.status(502).json({ error: 'rsp_no_disponible' });
+    const rspCourses = await r.json();
+    if (!Array.isArray(rspCourses)) return res.status(502).json({ error: 'respuesta_invalida' });
+
+    let creados = 0;
+    let actualizados = 0;
+    for (const rc of rspCourses) {
+      const payload = {
+        title: String(rc.titulo || ''),
+        desc: String(rc.descripcion || ''),
+        duration: String(rc.duracion || '—'),
+        level: 'Todos',
+        institution: 'La Placeta EDU',
+        plazas: Number(rc.plazas || 0),
+        emoji: String(rc.emoji || '📚'),
+        cat: String(rc.categoria || 'tech'),
+        catLabel: String(rc.categoriaLabel || 'Tecnología'),
+        enrollStart: rc.fechaInicio || undefined,
+        enrollEnd: rc.fechaFin || undefined,
+        requirements: Array.isArray(rc.requisitos) ? rc.requisitos : [],
+        isHidden: rc.activo === false,
+        rspId: String(rc.id || ''),
+      };
+      const existing = await CourseModel.findOne({ rspId: rc.id } as any);
+      if (existing) {
+        await CourseModel.updateOne({ rspId: rc.id } as any, payload);
+        actualizados++;
+      } else {
+        const maxCourse = await CourseModel.findOne().sort('-id').exec();
+        const nextId = maxCourse ? maxCourse.id + 1 : 1;
+        await CourseModel.create({ id: nextId, ...payload });
+        creados++;
+      }
+    }
+    res.json({ ok: true, creados, actualizados, total: rspCourses.length });
+  } catch (e: any) {
+    res.status(500).json({ error: 'sync_error', details: e.message });
+  }
+});
+
 // Create a new course (Admin only)
 router.post("/", async (req, res) => {
   const { 
