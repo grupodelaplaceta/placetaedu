@@ -42,11 +42,11 @@ interface Props {
 
 export default function CourseCard({ course, onEnroll }: Props) {
   const catStyles: Record<string, string> = {
-    tech: 'bg-[#eaf5f8] text-[#3f8fa3] border-[#d3e9ef]',        // azul #73b5c5
-    data: 'bg-[#f1eafb] text-[#6321a5] border-[#e2d4f5]',        // púrpura #6321a5
-    business: 'bg-[#faf3e2] text-[#b9973f] border-[#f0e2c0]',    // dorado #debd6b
-    design: 'bg-[#fdecef] text-[#de193a] border-[#f8d5dc]',      // rojo #de193a
-    idiomas: 'bg-[#efe6fb] text-[#733aad] border-[#dfcdf2]',     // púrpura #733aad
+    tech: 'bg-[#e4f6f7] text-[#087b8b] border-[#b9e5e7]',        // Departamento de Innovación
+    data: 'bg-[#ebe5ff] text-[#6240cf] border-[#d6ccff]',        // Educación
+    business: 'bg-[#fff1d0] text-[#a26a0b] border-[#f4daa0]',    // Cultura
+    design: 'bg-[#ffe6ed] text-[#c83d65] border-[#f5c1d0]',      // Contenidos
+    idiomas: 'bg-[#efe6fb] text-[#733aad] border-[#dfcdf2]',     // Educación
   };
 
   const isEnrollActive = React.useMemo(() => {

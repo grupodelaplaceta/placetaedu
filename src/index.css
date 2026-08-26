@@ -6,16 +6,16 @@
      Púrpuras: #6321a5 · #6b31a5 · #733aad · #6b29a5
      Violetas: #4a08ce · #4a08c5 · #4208ce
      Acentos:  #de193a (rojo) · #debd6b (dorado) · #73b5c5 (azul) */
-  --color-primary: #6321A5;
-  --color-primary-dark: #4A08CE;
-  --color-primary-darker: #4208CE;
-  --color-primary-light: #F1EAFB;
-  --color-secondary: #6B31A5;
-  --color-accent: #DE193A;
-  --color-gold: #DEBD6B;
-  --color-teal: #73B5C5;
-  --color-bg-soft: #F8F6FF;
-  --color-ink: #2A1740;
+  --color-primary: #6240CF;
+  --color-primary-dark: #4320A5;
+  --color-primary-darker: #2A145F;
+  --color-primary-light: #EBE5FF;
+  --color-secondary: #8C3FC4;
+  --color-accent: #FFAC3E;
+  --color-gold: #F1C75B;
+  --color-teal: #087B8B;
+  --color-bg-soft: #F7F5FB;
+  --color-ink: #1A1233;
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
@@ -42,3 +42,9 @@
   @apply bg-white text-primary border-2 border-primary/10 px-6 py-2.5 rounded-full font-semibold transition-all hover:border-primary/30 hover:bg-bg-soft;
 }
 
+.edu-gradient-text {
+  background: linear-gradient(120deg, #6240CF, #C83D65);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

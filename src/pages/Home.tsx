@@ -21,24 +21,25 @@ export default function Home() {
   return (
     <div className="flex flex-col bg-white">
       {/* Hero Section */}
-      <section className="relative pt-10 pb-20 px-4 overflow-hidden border-b border-slate-100">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-50 via-white to-white"></div>
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="relative pt-16 pb-24 px-4 overflow-hidden bg-ink text-white border-b border-white/10">
+        <div className="absolute inset-0 -z-0 bg-[radial-gradient(circle_at_78%_18%,rgba(255,172,62,.18),transparent_28%),radial-gradient(circle_at_18%_80%,rgba(98,64,207,.32),transparent_34%)]"></div>
+        <div className="relative max-w-5xl mx-auto text-center">
+          <div className="text-[10px] font-black text-accent uppercase tracking-[0.22em] mb-5">Departamento de Educación · PlacetaEDU</div>
           
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black text-slate-900 leading-[1.1] tracking-tight mb-6"
+            className="text-4xl md:text-6xl font-black text-white leading-[1.05] tracking-tight mb-6"
           >
-            Amplía Tus <span className="text-primary block mt-1">Conocimientos</span>
+            Amplía tus <span className="text-accent block mt-1">conocimientos.</span>
           </motion.h1>
           
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-base md:text-lg text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed font-medium"
+            className="text-base md:text-lg text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed font-medium"
           >
             Accede a certificaciones oficiales de Cisco y otras entidades líderes. Asignación de plazas basada en puntuación de méritos y requisitos académicos.
           </motion.p>

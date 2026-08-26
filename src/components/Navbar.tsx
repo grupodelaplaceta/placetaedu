@@ -35,11 +35,12 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="sticky top-0 z-50 bg-white border-b border-primary/10">
+    <nav className="sticky top-0 z-50 bg-ink text-white border-b border-white/10 shadow-lg shadow-ink/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
-          <Link to="/" className="flex items-center">
+          <Link to="/" className="flex items-center gap-3">
             <img src="/pledulogo.png" alt="PlacetaEdu" className="h-10 w-auto" />
+            <span className="hidden sm:block border-l border-white/20 pl-3 text-[10px] font-black uppercase tracking-[0.18em] text-accent">Departamento de Educación</span>
           </Link>
 
           {/* Desktop Nav */}
@@ -49,8 +50,8 @@ export default function Navbar() {
                 key={link.href}
                 to={link.href}
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary",
-                  location.pathname === link.href ? "text-primary" : "text-slate-600"
+                  "text-sm font-medium transition-colors hover:text-accent",
+                  location.pathname === link.href ? "text-accent" : "text-white/70"
                 )}
               >
                 {link.name}
@@ -71,7 +72,7 @@ export default function Navbar() {
               ) : (
                 <Link 
                   to="/login"
-                  className="bg-primary text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-primary-dark transition-colors shadow-sm"
+                  className="bg-accent text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 hover:brightness-110 transition-colors shadow-sm"
                 >
                   <LogIn className="w-4 h-4" />
                   Acceso
@@ -85,7 +86,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Toggle */}
-          <button className="md:hidden text-slate-600" onClick={() => setIsOpen(!isOpen)}>
+          <button className="md:hidden text-white/80" onClick={() => setIsOpen(!isOpen)}>
             {isOpen ? <X /> : <Menu />}
           </button>
         </div>
@@ -93,7 +94,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-white border-b border-primary/10 px-4 py-4 flex flex-col gap-4">
+        <div className="md:hidden bg-ink border-b border-white/10 px-4 py-4 flex flex-col gap-4">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -101,7 +102,7 @@ export default function Navbar() {
               onClick={() => setIsOpen(false)}
               className={cn(
                 "text-base font-medium p-2 rounded-lg",
-                location.pathname === link.href ? "bg-primary/5 text-primary" : "text-slate-600"
+                location.pathname === link.href ? "bg-white/10 text-accent" : "text-white/75"
               )}
             >
               {link.name}
@@ -124,7 +125,7 @@ export default function Navbar() {
               <Link 
                 to="/login"
                 onClick={() => setIsOpen(false)}
-                className="bg-primary text-white w-full py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-sm"
+                className="bg-accent text-white w-full py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-sm"
               >
                 <LogIn className="w-4 h-4" />
                 Acceso

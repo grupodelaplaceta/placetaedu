@@ -11,12 +11,12 @@ export default function Footer() {
             <img src="/pledulogo.png" alt="PlacetaEdu" className="h-10 w-auto" />
           </div>
           <p className="text-sm leading-relaxed text-slate-400">
-            Un programa social de Grupo de La Placeta (NIF: G27566900) para democratizar la educación de alta calidad.
+            Departamento de Educación de Grupo de La Placeta. Formación accesible, acompañada y orientada a oportunidades reales.
           </p>
         </div>
 
         <div className="flex flex-col gap-3">
-          <h4 className="text-white font-bold mb-2">Contacto</h4>
+          <h4 className="text-white font-bold mb-2">Departamento de Educación</h4>
           <a href="mailto:edu@laplaceta.org" className="flex items-center gap-2 hover:text-accent transition-colors justify-center md:justify-start text-sm">
             <Mail className="w-4 h-4" /> edu@laplaceta.org
           </a>

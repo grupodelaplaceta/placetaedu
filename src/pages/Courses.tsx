@@ -26,7 +26,7 @@ export default function Courses() {
 
   const categories = [
     { id: 'all', label: 'Todos' },
-    { id: 'tech', label: 'Tecnología' },
+    { id: 'tech', label: 'Innovación' },
     { id: 'data', label: 'Datos & IA' },
     { id: 'business', label: 'Negocios' },
     { id: 'design', label: 'Diseño' },
