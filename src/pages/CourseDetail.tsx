@@ -47,6 +47,17 @@ export default function CourseDetail() {
     );
   }
 
+  const estado = course.estado || 'abierta';
+  const estadoLabels: Record<string, { label: string; dot: string; text: string }> = {
+    abierta: { label: 'Solicitud Abierta', dot: 'bg-emerald-400', text: 'text-emerald-400' },
+    proximamente: { label: 'Próximamente', dot: 'bg-amber-400', text: 'text-amber-400' },
+    sin_plazas: { label: 'Sin plazas', dot: 'bg-red-400', text: 'text-red-400' },
+    cerrada: { label: 'Cerrada', dot: 'bg-slate-400', text: 'text-slate-400' },
+  };
+  const estadoInfo = estadoLabels[estado] || estadoLabels.abierta;
+  const puedeSolicitar = estado === 'abierta';
+  const botonLabel = estado === 'abierta' ? 'Solicitar esta Beca' : estado === 'sin_plazas' ? 'Sin plazas' : estado === 'proximamente' ? 'Próximamente' : 'Cerrada';
+
   return (
     <div className="bg-slate-50 min-h-screen pt-24 pb-20">
       <div className="max-w-5xl mx-auto px-4">
@@ -202,11 +213,14 @@ export default function CourseDetail() {
             >
               <div className="mb-8">
                 <h4 className="text-slate-400 text-[10px] font-black uppercase tracking-[0.2em] mb-2">Estado de Beca</h4>
-                <div className="text-2xl font-black mb-1">Solicitud Abierta</div>
-                <div className="text-emerald-400 text-sm font-bold flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+                <div className="text-2xl font-black mb-1">{estadoInfo.label}</div>
+                <div className={`${estadoInfo.text} text-sm font-bold flex items-center gap-2`}>
+                  <div className={`w-2 h-2 rounded-full ${estadoInfo.dot} ${estado === 'abierta' ? 'animate-pulse' : ''}`}></div>
                   100% Subvencionado
                 </div>
+                {course.plazasLibres != null && (
+                  <div className="text-slate-400 text-xs font-bold mt-2">{course.plazasLibres} plazas libres de {course.plazas}</div>
+                )}
               </div>
 
               <div className="space-y-4 mb-8">
@@ -239,9 +253,10 @@ export default function CourseDetail() {
 
               <button 
                 onClick={() => setShowEnroll(true)}
-                className="w-full bg-white text-slate-900 py-4 rounded-2xl text-sm font-black uppercase tracking-widest hover:bg-primary hover:text-white transition-all transform active:scale-95 shadow-xl"
+                disabled={!puedeSolicitar}
+                className={`w-full py-4 rounded-2xl text-sm font-black uppercase tracking-widest transition-all transform active:scale-95 shadow-xl ${puedeSolicitar ? 'bg-white text-slate-900 hover:bg-primary hover:text-white' : 'bg-slate-600 text-slate-400 cursor-not-allowed'}`}
               >
-                Solicitar esta Beca
+                {botonLabel}
               </button>
 
               <p className="mt-6 text-[10px] text-slate-500 font-medium text-center leading-relaxed">

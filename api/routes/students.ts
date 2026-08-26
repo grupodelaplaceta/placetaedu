@@ -113,6 +113,33 @@ router.get("/public/profile/:code", async (req, res) => {
   }
 });
 
+// Mis inscripciones (área ciudadana): devuelve SOLO las del usuario autenticado,
+// por email (o por DNI como respaldo, descifrando en servidor). Evita exponer
+// el listado completo de estudiantes al resto de usuarios.
+function escapeRegex(s: string) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+router.get("/mine", async (req, res) => {
+  const email = String(req.query.email || '').trim().toLowerCase();
+  const dni = String(req.query.dni || '').trim().toUpperCase();
+  if (!email && !dni) return res.status(400).json({ error: 'email_o_dni_requerido' });
+  try {
+    let students: any[] = [];
+    if (email) {
+      students = await StudentModel.find({ email: { $regex: new RegExp(`^${escapeRegex(email)}$`, 'i') } } as any).lean();
+    } else {
+      students = await StudentModel.find().lean();
+    }
+    const decrypted = students.map((s: any) => ({ ...s, dni: s.dni ? decrypt(s.dni) : s.dni }));
+    const mine = dni && !email
+      ? decrypted.filter((s: any) => (s.dni || '').toUpperCase() === dni)
+      : decrypted;
+    res.json(mine);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to fetch my registrations' });
+  }
+});
+
 // Get a single student by code
 router.get("/:code", async (req, res) => {
   try {

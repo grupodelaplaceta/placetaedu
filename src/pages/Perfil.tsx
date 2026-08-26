@@ -67,16 +67,13 @@ export default function Perfil() {
 
   React.useEffect(() => {
     if (user?.dni || user?.email) {
-      // Find all registrations for this user
-      fetch('/api/students')
+      // Mis inscripciones (área ciudadana) — solo las del usuario
+      const q = user.email
+        ? `email=${encodeURIComponent(user.email)}`
+        : `dni=${encodeURIComponent(user.dni || '')}`;
+      fetch(`/api/students/mine?${q}`)
         .then(res => { if(!res.ok) throw new Error('API Error'); return res.json(); })
-        .then(data => {
-          const myRegs = data.filter((d: any) => 
-            (user.dni && d.dni === user.dni) || 
-            (user.email && d.email === user.email)
-          );
-          setRegistrations(myRegs);
-        })
+        .then(data => setRegistrations(data))
         .catch(console.error);
         
       fetch('/api/courses')
