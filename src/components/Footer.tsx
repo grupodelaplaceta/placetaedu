@@ -35,7 +35,7 @@ export default function Footer() {
       </div>
       
       <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/10 text-xs text-center text-slate-500">
-        <p>© 2025 Grupo de La Placeta (NIF: G27566900). Las plazas en cursos se ofrecen bajo acuerdo colaborativo para fines sociales.</p>
+        <p>© 2027 Grupo de La Placeta (NIF: G27566900). Las plazas en cursos se ofrecen bajo acuerdo colaborativo para fines sociales.</p>
       </div>
     </footer>
   );
